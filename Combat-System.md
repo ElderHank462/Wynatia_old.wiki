@@ -29,3 +29,4 @@ These scriptable objects contain parameters for base damage, cooldown times, pow
 A script placed on a gameobject with a trigger collider on it. The script has certain parameters that affect how it deals damage to IDamageable components.
 
 ### Health Bars
+Health bars are UI elements that show how much health an enemy, object, or the player has left and provide visual feedback when a target takes damage. The player also has a health bar; a primary difference between the player's health bar and other objects/creature's health bars is that the player's is rendered in screen space while other health bars are rendered in world space as billboards.
