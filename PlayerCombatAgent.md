@@ -65,3 +65,4 @@ The amount of force applied to the rigidbody component of ranged ammunition when
 * Sets up combat input callbacks
 * Sets weapon container variables and their respective animators
 
+**Setup**
