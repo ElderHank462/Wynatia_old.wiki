@@ -57,3 +57,10 @@ Used to change the reticle depending on whether the player's weapon is on cooldo
 
 `[SerializeField] float ammunitionAppliedForce = 10f;`
 The amount of force applied to the rigidbody component of ranged ammunition when it is fired.
+
+### Functions
+**Start**
+* Called once, on the first frame the script is awake
+* Sets the playerInput, playerEquipment, and reticleController variables.
+* Sets up combat input callbacks
+* Sets weapon container variables and their respective animators
