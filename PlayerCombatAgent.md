@@ -1,3 +1,5 @@
+A component of the [combat system](https://github.com/ElderHank462/Wynatia/wiki/Combat-System).
+
 ### Variables
 `[SerializeField] private PlayerInput playerInput`
 A reference to the PlayerInput component that comes with Unity's input system. This component is found on the player gameobject.
