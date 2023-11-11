@@ -5,13 +5,13 @@ A component of the [combat system](https://github.com/ElderHank462/Wynatia/wiki/
 A reference to the PlayerInput component that comes with Unity's input system. This component is found on the player gameobject.
 
 `public GameObject mainHandContainer;`
-The container (see [Combat](https://github.com/ElderHank462/Wynatia/wiki/Combat-System) for explanation on what a container is) for two handed melee weapons and single handed weapons equipped to the main hand.
+The container (see [Combat](https://github.com/ElderHank462/Wynatia/wiki/Combat-System) for explanation on what a container is) for two handed melee weapons and single handed weapons equipped to the main hand. The weapon containers are assigned manually in the inspector.
 
 `public GameObject offHandContainer;`
-The container for single handed melee weapons equipped to the off hand.
+The container for single handed melee weapons equipped to the off hand. The weapon containers are assigned manually in the inspector.
 
 `public GameObject rangedContainer;`
-The container for ranged weapons.
+The container for ranged weapons. The weapon containers are assigned manually in the inspector.
 
 `public GameObject ammunitionContainer;`
 The container for ranged weapon ammunition that is being or has been drawn.
@@ -68,3 +68,4 @@ The amount of force applied to the rigidbody component of ranged ammunition when
 * Sets weapon container variables and their respective animators
 
 **Setup**
+* Called once, after PlayerEquipment has performed LoadEquipment()
