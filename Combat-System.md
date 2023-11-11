@@ -18,3 +18,14 @@ Containers currently have functionality for adapting animation speed to differen
 
 
 ## System-Wide Components
+Some scripts and other assets are used by more than one of the three combat-participating groups (player, npcs, and environment/destructible objects). These include weapon scriptable objects, damage triggers, projectile and hit behavior scripts, and health bars, among other things. These general purpose components are detailed below.
+
+### Weapon Scriptable Objects
+There are three different scriptable object types used to define parameters of individual weapons: one for ranged weapons, one for ammunition, and one for melee weapons.
+
+These scriptable objects contain parameters for base damage, cooldown times, power attack multipliers (for melee weapons), draw times (for ranged weapons), and other parameters (that aren't yet fully fleshed out or implemented).
+
+### Damage Triggers
+A script placed on a gameobject with a trigger collider on it. The script has certain parameters that affect how it deals damage to IDamageable components.
+
+### Health Bars
