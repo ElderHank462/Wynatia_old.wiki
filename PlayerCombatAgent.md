@@ -121,4 +121,6 @@ The amount of force applied to the rigidbody component of ranged ammunition when
 
 **ReadyRangedWeapon()**
 * return type void
-* 
+* Called by RangedWeaponFunction() when triggered by starting a ranged attack
+* Checks to see if the player has ammunition equipped and that there is no ammunition already instantiated as a child of the ammunition container. Also checks to see if the count for the currently equipped ammunition is greater than 0 (this is intended to fix a mysterious bug that I wasn't able to reproduce: the player would be able to fire arrows infinitely, the ammo display would stay stuck at 1, when you opened the inventory the arrows would show as unequipped with a count in the negatives. I'm not sure yet if this fixes the bug but if the bug resurfaces then I guess I know this fix didn't work!)
+* If so, disable the sheathe weapon action, enable the cancel weapon action, set the animator to begin drawing the ranged weapon at a speed corresponding to the weapon's draw time, and instantiate the ammunition that is preparing to be fired
