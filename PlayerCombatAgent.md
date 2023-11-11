@@ -62,29 +62,63 @@ The amount of force applied to the rigidbody component of ranged ammunition when
 
 ### Functions
 **Start()**
+* return type void
 * Called once, on the first frame the script is awake
 * Sets the playerInput, playerEquipment, and reticleController variables.
 * Sets up combat input callbacks
 * Assigns weapon container's respective animators with GetComponent
 
 **Setup()**
+* return type void
 * Called once, after PlayerEquipment has performed LoadEquipment()
 * Recalls the sheathe state of the player's weapons from ES3
 * Calls UpdateCombatAgentVariables() and UpdateAnimators()
 
 **OnApplicationQuit()**
+* return type void
 * Called once, when the player has quit the standalone or exited playmode in the editor
 * Saves the player's weapon(s) sheathe state in ES3
 
 **SheatheUnsheathe()**
+* return type void
 * Called via player input, when player presses "Sheathe Weapon" key
 * Inverts the weaponSheathed parameter
 * Calls UpdateCombatAgentVariables() and UpdateAnimators()
 
 **UpdateCombatAgentVariables()**
+* return type void
 * Called by other functions: Setup(), SheatheUnsheathe(), M_MainAttack(), M_OffAttack(), M_MainPowerAttack(), M_OffPowerAttack(), PlayerEquipment.OffToMainHand(), PlayerEquipment.InstantiateWeapon(), PlayerInventory.OnInventory()
 * Assigns mainHandDamageTrigger and offHandDamageTrigger using GetComponentInChildren<>() (which returns null if no DamageTrigger is found)
 * Sets damage variables, cooldown variables, draw time (for ranged weapons), and damage trigger settings (although for ranged weapons damage trigger setup is not done here but in RangedAttack())
 
 **RepairCombatAgentAfterMenuClose()**
-* Called
+* return type void
+* Called when menus (Inventory and PauseMenu) are toggled to prevent held ranged attacks from malfunctioning
+* Calls UpdateAnimators() and CancelRangedAttack()
+
+**UpdateAnimators()**
+* return type void
+* Called by other functions: RepairCombatAgentAfterMenuClose(), SheatheUnsheathe(), Setup()
+* Manages animators' sheathed parameters and the associated input actions for main, off hand, and ranged attacks
+* Manages visibility of ammunition display and sets ammunition display text
+
+**SetAnimatorsSheathedParameterAndInputAction**
+* return type void
+* Called by UpdateAnimators() to set animator parameters and enable/disable input actions
+* **Arguments**: bool m = main-hand sheathed state; bool o = off-hand sheathed state; r = ranged weapon sheathe state
+
+**RangedWeaponFunction()**
+* return type void
+* Called by player input whenever a ranged attack is started, canceled, or completed
+* **Arguments**: System.Action function = the function to call if the condition is met
+* Calls the function passed to it if the ReadyToFire() boolean returns true
+
+**ReadyToFire()**
+* return type bool
+* Called by RangedWeaponFunction()
+* Returns true if the game is unpaused, weapon is unsheathed, and the weapon is off cooldown
+* Otherwise, returns false
+
+**ReadyRangedWeapon()**
+* return type void
+* 
