@@ -124,3 +124,25 @@ The amount of force applied to the rigidbody component of ranged ammunition when
 * Called by RangedWeaponFunction() when triggered by starting a ranged attack
 * Checks to see if the player has ammunition equipped and that there is no ammunition already instantiated as a child of the ammunition container. Also checks to see if the count for the currently equipped ammunition is greater than 0 (this is intended to fix a mysterious bug that I wasn't able to reproduce: the player would be able to fire arrows infinitely, the ammo display would stay stuck at 1, when you opened the inventory the arrows would show as unequipped with a count in the negatives. I'm not sure yet if this fixes the bug but if the bug resurfaces then I guess I know this fix didn't work!)
 * If so, disable the sheathe weapon action, enable the cancel weapon action, set the animator to begin drawing the ranged weapon at a speed corresponding to the weapon's draw time, and instantiate the ammunition that is preparing to be fired
+* If false, the script currently throws a debug message saying that the player must equip ammunition before they can fire
+
+**CancelRangedAttack()**
+* return type void
+* Called by RangedWeaponFunction() when triggered by starting a ranged attack
+* If an ammunition gameobject is instantiated, return the animator's speed to normal, trigger the return to the idle animation, disable the cancel ranged attack action and enable the sheathe weapon action, and finally destroy any lingering ammunition gameobjects within the ammunition container
+
+**RangedAttack()**
+* return type void
+* Called by RangedWeaponFunction() when triggered by completing/performing a ranged attack
+* If an ammunition gameobject is instantiated:
+1. return the animator's speed to 1, trigger the fire animation
+2. disable the cancel ranged attack action and enable the sheathe weapon action
+3. get a reference to the ammunition that is about to be fired and set its parent to null
+4. shoot the ammunition. This process involves passing the Projectile script a list of colliders for the projectile to ignore (in this case, the player's collider) and passing in the amount of damage the ammunition should do when it hits; this is all performed in Projectile.Setup(). Next, the rigidbody of the projectile gets set to be not kinematic, and the arrow is (using transform.LookAt()) set to face wherever the camera is pointing (as opposed to the direction the ranged weapon animator has it pointing). Finally, add an impulse force to the rigidbody  using the ammunitionAppliedForce variable to determine force and the ammunition's forward vector to determine direction.
+5. decrease the ammunition count by 1 using PlayerInventory.DecrementItemCount()
+6. update ammunition display text
+7. change the player's reticle to an x to show them that their attack is on cooldown
+8. set the ranged recharged time to the appropriate value and start the cooldown management
+
+**M_MainAttack()**
+* 
